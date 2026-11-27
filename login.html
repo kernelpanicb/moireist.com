@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Moiré | Login</title>
-    <meta name="description" content="Sign in to your Moiré client account." />
+    <meta name="description" content="Sign in to Moiré." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,6 +14,13 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <label class="language-selector">
+      <span class="sr-only">Language / Dil</span>
+      <select data-language aria-label="Language / Dil">
+        <option value="tr">🇹🇷 TR</option>
+        <option value="en">🇬🇧 EN</option>
+      </select>
+    </label>
     <header class="auth-header">
       <a class="brand" href="index.html" aria-label="Moiré home">Moiré</a>
       <a href="signup.html">Create Account</a>
@@ -21,8 +28,8 @@
 
     <main class="auth-shell">
       <section class="auth-panel" aria-labelledby="login-title">
-        <p>Client Account</p>
-        <h1 id="login-title">Welcome back</h1>
+        <p>Account</p>
+        <h1 id="login-title">Sign in</h1>
         <form class="auth-form" action="coming-soon.html">
           <label for="login-email">Email address</label>
           <input id="login-email" name="email" type="email" autocomplete="email" required />
@@ -34,17 +41,19 @@
         </form>
         <div class="auth-links">
           <a href="coming-soon.html">Forgot password?</a>
-          <a href="signup.html">Create your Moiré account</a>
+          <a href="signup.html">Create an account</a>
         </div>
       </section>
 
       <section class="auth-editorial" aria-label="Moiré client services">
-        <img src="assets/atelier-editorial.png" alt="Moiré tailoring editorial" />
+        <img src="assets/navy-one/on.webp" alt="Model wearing a navy maxi dress" />
         <div>
-          <h2>Private access to collection previews, saved pieces, and atelier appointments.</h2>
-          <p>Client account services are prepared for launch with the Moiré online boutique.</p>
+          <h2>Save your favorite dresses.</h2>
+          <p>Accounts are coming soon.</p>
         </div>
       </section>
     </main>
+    <script src="translations.js?v=2"></script>
+    <script src="script.js"></script>
   </body>
 </html>

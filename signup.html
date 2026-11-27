@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Moiré | Sign Up</title>
-    <meta name="description" content="Create a Moiré client account." />
+    <meta name="description" content="Create a Moiré account." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,6 +14,13 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <label class="language-selector">
+      <span class="sr-only">Language / Dil</span>
+      <select data-language aria-label="Language / Dil">
+        <option value="tr">🇹🇷 TR</option>
+        <option value="en">🇬🇧 EN</option>
+      </select>
+    </label>
     <header class="auth-header">
       <a class="brand" href="index.html" aria-label="Moiré home">Moiré</a>
       <a href="login.html">Sign In</a>
@@ -21,8 +28,8 @@
 
     <main class="auth-shell">
       <section class="auth-panel" aria-labelledby="signup-title">
-        <p>New Client</p>
-        <h1 id="signup-title">Create your Moiré account</h1>
+        <p>Account</p>
+        <h1 id="signup-title">Create an account</h1>
         <form class="auth-form" action="coming-soon.html">
           <label for="signup-name">Full name</label>
           <input id="signup-name" name="name" type="text" autocomplete="name" required />
@@ -37,17 +44,19 @@
         </form>
         <div class="auth-links">
           <a href="login.html">Already have an account?</a>
-          <a href="coming-soon.html">Client privacy notice</a>
+          <a href="coming-soon.html">Privacy notice</a>
         </div>
       </section>
 
-      <section class="auth-editorial" aria-label="Moiré account benefits">
-        <img src="assets/campaign-hero.png" alt="Moiré Resort 2026 campaign" />
+      <section class="auth-editorial signup-editorial" aria-label="Moiré account benefits">
+        <img src="assets/red-one/on.jpeg" alt="Model wearing a red tie-front maxi dress" />
         <div>
-          <h2>Save pieces, request private appointments, and receive early collection notes.</h2>
-          <p>Secure account services are coming with the full Moiré commerce launch.</p>
+          <h2>Save your favorite dresses.</h2>
+          <p>Accounts are coming soon.</p>
         </div>
       </section>
     </main>
+    <script src="translations.js?v=2"></script>
+    <script src="script.js"></script>
   </body>
 </html>

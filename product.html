@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Moiré | Product Preview</title>
-    <meta name="description" content="Preview Moiré product details, materials, sizing, and client services." />
+    <meta name="description" content="View Moiré dresses, colors, and details." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,6 +14,13 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body data-product-page>
+    <label class="language-selector">
+      <span class="sr-only">Language / Dil</span>
+      <select data-language aria-label="Language / Dil">
+        <option value="tr">🇹🇷 TR</option>
+        <option value="en">🇬🇧 EN</option>
+      </select>
+    </label>
     <header class="site-header product-header">
       <nav class="main-nav product-nav" aria-label="Main navigation">
         <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
@@ -22,24 +29,38 @@
           <span class="sr-only">Menu</span>
         </button>
 
-        <a class="product-search" href="index.html#women" aria-label="Back to collection">Search</a>
+        <a class="product-search" href="index.html#product-search" data-search-open aria-label="Search products">Search</a>
         <a class="brand" href="index.html" aria-label="Moiré home">Moiré</a>
 
         <div class="nav-links" id="site-menu" data-menu>
-          <a href="index.html#resort">Resort 2026</a>
-          <a href="index.html#women">Women</a>
-          <a href="index.html#men">Men</a>
-          <a href="index.html#gifts">Gifts</a>
+          <a href="index.html#resort">FW 26/27</a>
           <a href="index.html#atelier">Atelier</a>
+          <a class="mobile-search" href="index.html#product-search" data-search-open>Search</a>
         </div>
 
         <div class="nav-actions" aria-label="Shopping tools">
           <a href="login.html">Account</a>
           <a href="coming-soon.html">Saved</a>
-          <a href="coming-soon.html">Bag</a>
+          <a href="https://ig.me/m/moire.ist">Instagram</a>
         </div>
       </nav>
     </header>
+
+    <dialog class="search-dialog" data-search-dialog aria-labelledby="search-title">
+      <div class="search-panel">
+        <h2 class="sr-only" id="search-title">Search products</h2>
+        <div class="search-bar">
+          <span class="search-icon" aria-hidden="true"></span>
+          <label class="sr-only" for="product-search">Search products</label>
+          <input id="product-search" type="search" data-product-search placeholder="Search by name or color" autocomplete="off" />
+          <button class="search-close" type="button" data-search-close aria-label="Close search">×</button>
+        </div>
+        <p class="search-heading" data-search-heading>Products</p>
+        <div class="search-results" data-search-results></div>
+        <p class="search-empty" data-search-empty role="status" hidden>No products found.</p>
+        <p class="search-error" data-search-error role="status" hidden>Could not load products. Please try again.</p>
+      </div>
+    </dialog>
 
     <main class="product-detail-layout">
       <section class="product-gallery" data-product-gallery aria-label="Product images">
@@ -52,43 +73,50 @@
         <figure class="product-media product-media-crop">
           <img data-product-crop-image alt="" />
         </figure>
-        <figure class="product-media product-media-context">
-          <img src="assets/campaign-hero.png" alt="Moiré Resort 2026 campaign styling context" />
-        </figure>
       </section>
 
       <aside class="product-panel" aria-label="Product information">
         <div class="product-title-row">
           <div>
             <h1 data-product-name>Product</h1>
-            <p data-product-material></p>
+            <p class="product-price" data-product-price></p>
+            <p class="product-material" data-product-material></p>
           </div>
           <button class="save-button" type="button" aria-label="Save product">♡</button>
         </div>
 
-        <p class="product-price" data-product-price></p>
-
-        <div class="product-divider"></div>
-
-        <section class="product-option" aria-labelledby="color-title">
-          <h2 id="color-title">Color : <span data-product-color></span></h2>
-          <button class="color-swatch" type="button" data-product-swatch aria-label="Selected color"></button>
-        </section>
-
-        <div class="product-size-row">
-          <a href="coming-soon.html">Select</a>
-          <a href="coming-soon.html">Size Guide</a>
-        </div>
-
-        <a class="add-to-bag" href="coming-soon.html" data-add-to-bag>Add to Bag</a>
-
-        <div class="client-links">
-          <p>Gift guide <a href="coming-soon.html">Discover more</a></p>
-          <p>You need help? <a href="coming-soon.html">Contact us</a></p>
-          <p>Our packaging <a href="coming-soon.html">Discover more</a></p>
-        </div>
-
         <p class="product-description" data-product-description></p>
+
+        <form class="product-purchase" action="https://ig.me/m/moire.ist" data-instagram-order>
+          <section class="product-option" aria-labelledby="color-title">
+            <h2 id="color-title">Color: <span data-product-color></span></h2>
+            <div class="color-swatches">
+              <button class="color-swatch" type="button" data-product-swatch disabled aria-label="Selected color"></button>
+              <button class="color-swatch" type="button" data-product-swatch hidden></button>
+            </div>
+          </section>
+
+          <div class="product-size-row">
+            <label class="sr-only" for="product-size">Size</label>
+            <select class="size-select" id="product-size" name="size" required>
+              <option value="" disabled selected>Select Size</option>
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+            </select>
+            <a class="size-guide" href="coming-soon.html">Size Guide</a>
+          </div>
+
+          <button class="instagram-order-button" type="submit">Message on Instagram</button>
+          <p class="order-note">Paste the copied details into Instagram and send.</p>
+
+          <div class="order-fallback" data-order-fallback hidden>
+            <label for="instagram-message">Copy this message, then open Instagram.</label>
+            <textarea id="instagram-message" rows="5" readonly></textarea>
+            <a href="https://ig.me/m/moire.ist" target="_blank" rel="noopener">Open Instagram</a>
+          </div>
+        </form>
 
         <div class="product-accordions">
           <details open>
@@ -97,17 +125,24 @@
           </details>
           <details>
             <summary>Shipping and returns</summary>
-            <p>Complimentary delivery, refined packaging, and returns within 14 days of receipt.</p>
+            <p>Free delivery. Return within 14 days of delivery.</p>
           </details>
           <details>
-            <summary>Client care</summary>
-            <p>Book a private appointment for sizing advice, styling support, or atelier alterations.</p>
+            <summary>Need help?</summary>
+            <p>Book an appointment for help with sizing, styling, or alterations.</p>
           </details>
         </div>
+
+        <nav class="client-links" aria-label="Product links">
+          <a href="index.html#women">More dresses</a>
+          <a href="coming-soon.html">Contact us</a>
+          <a href="coming-soon.html">Packaging</a>
+        </nav>
       </aside>
     </main>
 
-    <script src="script.js"></script>
+    <script src="translations.js?v=2"></script>
+    <script src="script.js?v=2"></script>
     <script src="product.js"></script>
   </body>
 </html>
